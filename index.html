@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Katzer — Novo Site de Exportação</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber: #92400e;
+      --amber-light: #b45309;
+      --amber-pale: #fef3c7;
+      --stone-900: #1c1917;
+      --stone-800: #292524;
+      --stone-700: #44403c;
+      --stone-500: #78716c;
+      --stone-300: #d6d3d1;
+      --stone-100: #f5f5f4;
+      --green: #14532d;
+      --green-light: #16a34a;
+      --red: #991b1b;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      height: 100%;
+    }
+
+    section {
+      scroll-snap-align: start;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* NAV DOTS */
+    .nav-dots {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nav-dots a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: 2px solid rgba(255,255,255,0.6);
+      display: block;
+      transition: all .3s;
+    }
+    .nav-dots a.active,
+    .nav-dots a:hover { background: white; transform: scale(1.3); }
+
+    /* ─── SLIDE 1 — O PROBLEMA ─── */
+    #s1 {
+      background: var(--stone-900);
+      padding: 48px 32px;
+    }
+
+    #s1 .bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=70') center/cover;
+      opacity: .08;
+    }
+
+    #s1 .inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #d97706;
+      margin-bottom: 16px;
+    }
+
+    #s1 h1 {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    #s1 h1 span { color: #d97706; }
+
+    #s1 .subtitle {
+      font-size: clamp(15px, 2vw, 19px);
+      color: #a8a29e;
+      margin-bottom: 56px;
+      max-width: 640px;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .diag-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-card .icon { font-size: 28px; }
+    .diag-card h3 { font-size: 14px; font-weight: 700; color: #fde68a; }
+    .diag-card p { font-size: 13px; color: #a8a29e; line-height: 1.5; }
+
+    .fatal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(153,27,27,.25);
+      border: 1px solid rgba(220,38,38,.3);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .llmo-box {
+      background: rgba(146,64,14,.15);
+      border: 1px solid rgba(217,119,6,.25);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .llmo-box .icon-big { font-size: 36px; flex-shrink: 0; }
+
+    .llmo-box p {
+      font-size: 14px;
+      color: #fde68a;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .llmo-box .src { font-size: 11px; color: #92400e; margin-top: 6px; font-style: normal; }
+
+    /* ─── SLIDE 2 — A SOLUÇÃO ─── */
+    #s2 {
+      background: var(--stone-100);
+      padding: 48px 32px;
+    }
+
+    #s2 .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    #s2 h2 {
+      font-size: clamp(28px, 4.5vw, 54px);
+      font-weight: 900;
+      color: var(--stone-900);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    #s2 h2 span { color: var(--amber); }
+
+    #s2 .subtitle {
+      font-size: clamp(14px, 1.8vw, 17px);
+      color: var(--stone-500);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 700px) { .solution-grid { grid-template-columns: 1fr; } }
+
+    .sol-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e7e5e4;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+
+    .sol-card .label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .sol-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--stone-900);
+      margin-bottom: 8px;
+    }
+
+    .sol-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sol-card ul li {
+      font-size: 13px;
+      color: var(--stone-700);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sol-card ul li::before {
+      content: '✓';
+      color: var(--green-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .demo-cta {
+      background: var(--stone-900);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .demo-cta p {
+      color: #d6d3d1;
+      font-size: 15px;
+    }
+
+    .demo-cta strong { color: white; }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #b45309;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+
+    .btn-demo:hover { background: var(--amber); }
+
+    /* ─── SLIDE 3 — PROPOSTA ─── */
+    #s3 {
+      background: var(--amber);
+      padding: 48px 32px;
+    }
+
+    #s3 .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    #s3 h2 {
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    #s3 .subtitle {
+      font-size: 16px;
+      color: #fef3c7;
+      margin-bottom: 48px;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .offer-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .offer-card .num {
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .offer-card .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 8px;
+    }
+
+    .offer-card p {
+      font-size: 13px;
+      color: #fef3c7;
+      line-height: 1.5;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 16px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,.6);
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,.1); }
+
+    .fine-print {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #fde68a;
+      opacity: .7;
+    }
+
+    /* SLIDE NUMBER */
+    .slide-num {
+      position: absolute;
+      bottom: 24px;
+      left: 32px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      opacity: .4;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav-dots" aria-label="Navegação">
+  <a href="#s1" class="active" title="O Problema"></a>
+  <a href="#s2" title="A Solução"></a>
+  <a href="#s3" title="Proposta"></a>
+</nav>
+
+<!-- ─── SLIDE 1: O PROBLEMA ─── -->
+<section id="s1">
+  <div class="bg-img"></div>
+  <div class="inner">
+    <div class="kicker">📊 Diagnóstico — katzer.com.br</div>
+    <h1>Seu site não fala<br><span>com o mundo.</span></h1>
+    <p class="subtitle">
+      A Katzer exporta para 15+ países e fatura US$ 45,5M/ano só nos EUA — mas seu site ainda é de 2017.
+      Cada buyer internacional que visita hoje vai embora sem solicitar cotação.
+    </p>
+
+    <div class="diag-grid">
+      <div class="diag-card">
+        <span class="icon">🌐</span>
+        <span class="fatal-badge">CRÍTICO</span>
+        <h3>Apenas PT + EN</h3>
+        <p>Sem Espanhol, Francês ou Alemão. Buyers da Europa continental e LATAM não têm atendimento no idioma — e não voltam.</p>
+      </div>
+      <div class="diag-card">
+        <span class="icon">🤖</span>
+        <span class="fatal-badge">INVISÍVEL</span>
+        <h3>Zero Schema Markup</h3>
+        <p>Nenhum dado estruturado. ChatGPT, Perplexity e Google AI não sabem que a Katzer existe. Você está fora do radar dos novos compradores.</p>
+      </div>
+      <div class="diag-card">
+        <span class="icon">📄</span>
+        <span class="fatal-badge">RUIM PARA SEO</span>
+        <h3>Catálogo em PDF</h3>
+        <p>Fichas técnicas em PDF são invisíveis para crawlers e pesados para mobile. Buyers B2B internacionais precisam de dados estruturados, não de downloads.</p>
+      </div>
+      <div class="diag-card">
+        <span class="icon">📉</span>
+        <span class="fatal-badge">OPORTUNIDADE PERDIDA</span>
+        <h3>Sem páginas de mercado</h3>
+        <p>Nenhuma página dedicada para EUA, Europa ou Ásia. Sem casos de uso, sem blog, sem conteúdo que posicione a Katzer como especialista global.</p>
+      </div>
+    </div>
+
+    <div class="llmo-box">
+      <span class="icon-big">💬</span>
+      <div>
+        <p>"Quem fabrica beliches FSC certificados no Brasil para volume de exportação?"</p>
+        <p class="src">→ Essa pergunta está sendo feita agora no ChatGPT por buyers da IKEA Europa e Wayfair. A Katzer não aparece na resposta.</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num" style="color:white;">01 / 03</span>
+</section>
+
+<!-- ─── SLIDE 2: A SOLUÇÃO ─── -->
+<section id="s2">
+  <div class="inner">
+    <div class="kicker" style="color:var(--amber);">✅ O que entregamos</div>
+    <h2>Um site que trabalha<br><span>24/7 para vender.</span></h2>
+    <p class="subtitle">
+      Construímos um site institucional moderno, multilíngue e otimizado para que buyers internacionais encontrem, confiem e peçam cotação — em qualquer idioma, em qualquer buscador ou IA.
+    </p>
+
+    <div class="solution-grid">
+      <div class="sol-card">
+        <div class="label">🌍 Multilíngue Real</div>
+        <h3>5 idiomas nativos</h3>
+        <ul>
+          <li>Português, Inglês, Espanhol</li>
+          <li>Francês e Alemão</li>
+          <li>Roteamento automático por região</li>
+          <li>Switcher elegante no header</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <div class="label">🤖 SEO + GEO + LLMO</div>
+        <h3>Visível em toda busca</h3>
+        <ul>
+          <li>Schema markup Organization + Product</li>
+          <li>Metadata por idioma e mercado</li>
+          <li>Estrutura que ChatGPT e Perplexity indexam</li>
+          <li>Performance 90+ no Lighthouse</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <div class="label">📦 Catálogo B2B</div>
+        <h3>Fichas técnicas estruturadas</h3>
+        <ul>
+          <li>Dimensões, materiais, certificações</li>
+          <li>Mercados de destino por produto</li>
+          <li>Fotos profissionais responsivas</li>
+          <li>Filtros por categoria</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <div class="label">📩 Formulário RFQ</div>
+        <h3>Cotações sem atrito</h3>
+        <ul>
+          <li>Request for Quote integrado</li>
+          <li>Campos de volume, país, produto</li>
+          <li>Email automático para equipe export</li>
+          <li>Resposta garantida em 48h</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demo-cta">
+      <p><strong>O site já está pronto.</strong><br>Navegue pelo demo funcional com os produtos, mercados e formulário da Katzer — em PT, EN, ES, FR ou DE.</p>
+      <a href="https://katzer-demo.vercel.app" target="_blank" class="btn-demo">
+        👁 Ver demo ao vivo →
+      </a>
+    </div>
+  </div>
+  <span class="slide-num" style="color:var(--stone-500);">02 / 03</span>
+</section>
+
+<!-- ─── SLIDE 3: PROPOSTA ─── -->
+<section id="s3">
+  <div class="inner">
+    <div class="kicker" style="color:#fde68a;">🤝 Proposta</div>
+    <h2>Vamos colocar a Katzer<br>no radar do mundo.</h2>
+    <p class="subtitle">
+      Entrega rápida, tecnologia de ponta, sem lock-in. Você fica com o código, o domínio e o controle.
+    </p>
+
+    <div class="offer-grid">
+      <div class="offer-card">
+        <div class="num">30</div>
+        <div class="title">Dias de entrega</div>
+        <p>Site completo em produção — multilíngue, otimizado e funcional — em 30 dias corridos.</p>
+      </div>
+      <div class="offer-card">
+        <div class="num">5</div>
+        <div class="title">Idiomas inclusos</div>
+        <p>PT / EN / ES / FR / DE. Cada mercado com URL e metadata próprios para SEO local.</p>
+      </div>
+      <div class="offer-card">
+        <div class="num">∞</div>
+        <div class="title">Escalável</div>
+        <p>Arquitetura moderna (Next.js + Vercel) que cresce com o negócio. Adicionar idiomas e produtos é simples.</p>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:20px 24px;margin-bottom:28px;">
+      <p style="color:#fde68a;font-size:13px;font-weight:600;margin-bottom:8px;">O que está incluído</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;">
+        <span style="color:white;font-size:13px;">✓ Site 5 páginas multilíngue</span>
+        <span style="color:white;font-size:13px;">✓ Schema markup LLMO/SEO</span>
+        <span style="color:white;font-size:13px;">✓ Catálogo de produtos B2B</span>
+        <span style="color:white;font-size:13px;">✓ Formulário RFQ funcional</span>
+        <span style="color:white;font-size:13px;">✓ Deploy Vercel (0 downtime)</span>
+        <span style="color:white;font-size:13px;">✓ 60 dias de suporte pós-entrega</span>
+        <span style="color:white;font-size:13px;">✓ Código 100% de sua propriedade</span>
+        <span style="color:white;font-size:13px;">✓ Performance 90+ Lighthouse</span>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a href="https://katzer-demo.vercel.app/pt/contato" target="_blank" class="btn-primary">
+        📩 Falar com a equipe →
+      </a>
+      <a href="https://katzer-demo.vercel.app" target="_blank" class="btn-secondary">
+        🌐 Ver site demo
+      </a>
+    </div>
+
+    <p class="fine-print">
+      Proposta elaborada especificamente para Móveis Katzer — São Bento do Sul, SC.
+      Todos os dados são reais e verificáveis: FIESC, Jornal A Gazeta, Receita Federal.
+    </p>
+  </div>
+  <span class="slide-num" style="color:#fde68a;">03 / 03</span>
+</section>
+
+<script>
+  // Update nav dots on scroll
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dots a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        dots.forEach(d => d.classList.remove('active'));
+        const active = document.querySelector(`.nav-dots a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.6 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth scroll for dot clicks
+  dots.forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(dot.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
